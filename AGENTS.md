@@ -68,6 +68,7 @@ Instructions for coding agents working in this repository. Read `README.md` for 
 - The reader saves progress debounced (800 ms) and on close (`keepalive`). Per-series reader settings (`mode`, `fit`, `rtl`) are saved when changed.
 - Direction rules: in right-to-left books, the left screen side and the left arrow go forward, and two-page spreads use `row-reverse`. Vertical mode tracks the current page with an `IntersectionObserver`.
 - Works offline and in dark mode (CSS variables on `:root`). The page also runs inside harbor's iframe at `/library`, so keep every URL absolute from `/` and don't assume it's the top window.
+- **Its colours, words and shared pieces (dialogs, chips, buttons, messages) follow harbor's `docs/design.md`.** Where this page differs: covers in a grid and the reader instead of panels and job tables; no `--run` or `--bar` (nothing here has a progress bar), plus `--cover` (the placeholder cover) and `color-scheme: light dark`; library sub-tabs are `role=tab` buttons in its own `.libtabs` bar; it polls every 5 seconds (1.5 while a scan runs); `store` keys use the `shelf.` prefix; a 401 sends the top window to `/login` (harbor opens its sign-in dialog from there).
 - In a frame, the reader posts `{type: "shelf-reader", open: true|false}` to the parent (same origin only) when a book opens and closes. harbor hides its sidebar on it. Keep the message's shape.
 
 ## Testing
