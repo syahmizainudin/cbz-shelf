@@ -2,7 +2,7 @@
 
 Each release has a `## <version>` section. The release pipeline publishes that section as the GitHub release notes, and refuses to release a version without one.
 
-## Unreleased
+## 0.7.0
 
 - **An address for a book:** `#book/<id>` opens the reader where you left off, and closing it shows the series. A book that is gone, or that you may not see, says so on the page.
 
