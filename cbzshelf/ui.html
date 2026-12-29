@@ -462,7 +462,27 @@ const actions = {
   joinFolder: () => setCompilation(false),
   manageLibs: () => openLibraries(),
 };
+// "#book/<id>" opens the reader, for a link or a host page. It is used once: the book's series takes its
+// place in the address, so closing the reader shows the series and the same link works again.
+async function openAddress(id) {
+  const asked = location.hash;
+  const put = hash => history.replaceState(null, "", location.pathname + location.search + hash);
+  let book;
+  try { book = await get("book", { id }); } catch (e) {
+    if (location.hash !== asked) return;
+    put("");
+    $("view").innerHTML = `<div class="empty">This book can't be opened: ${esc(e.message)}</div>`;
+    return;
+  }
+  if (location.hash !== asked) return;  // already opened (route() can run twice at start), or moved on
+  put("#series/" + book.series_id);
+  route();
+  if (R.book) saveProgress(true);  // another book was open
+  openReader(id);
+}
 function route() {
+  const b = location.hash.match(/^#book\/(\d+)$/);
+  if (b) return openAddress(+b[1]);
   const m = location.hash.match(/^#series\/(\d+)/);
   if (m) showSeries(+m[1]); else showHome();
   window.scrollTo(0, 0);

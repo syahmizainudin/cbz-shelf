@@ -119,6 +119,8 @@ A host with accounts passes `user_of()` (whose progress and favourites), `can(pe
 
 When the page runs in a frame, the reader posts `{type: "shelf-reader", open: true}` to the parent page (same origin only) when a book opens, and `open: false` when it closes, so the host can give the reader the whole window.
 
+The page's addresses are `#series/<id>` for a series and `#book/<id>` to open a book in the reader where you left off. The second is used once: it becomes the book's series, which is what closing the reader shows.
+
 ## Development
 
 ```bash
