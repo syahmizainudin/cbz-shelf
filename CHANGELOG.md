@@ -2,7 +2,7 @@
 
 Each release has a `## <version>` section. The release pipeline publishes that section as the GitHub release notes, and refuses to release a version without one.
 
-## Unreleased
+## 0.7.1
 
 - Pins cbz-webp 0.5.2 (was 0.5.1), so it installs beside video-shelf 0.8.0 in harbor. Nothing else changes.
 
