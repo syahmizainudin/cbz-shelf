@@ -10,7 +10,7 @@ Instructions for coding agents working in this repository. Read `README.md` for 
 |---|---|
 | `cbz-shelf` (this one, public) | The library and reader |
 | `cbz-webp` (public) | A dependency, pinned by tag in `pyproject.toml`. Provides `serve`, `normalize_path`, `natural_key`, `is_junk`, `IMAGE_EXTS` and Pillow |
-| `harbor` (private) | Mounts `LibraryAPI` at `/api/library/` and serves `UI_HTML` at `/library` in a tab. Treat `Library`, `LibraryAPI`, `UI_HTML` and the endpoint shapes as public API |
+| `harbor` (public) | Mounts `LibraryAPI` at `/api/library/` and serves `UI_HTML` at `/library` in a tab. Treat `Library`, `LibraryAPI`, `UI_HTML` and the endpoint shapes as public API |
 
 | Path | What it is |
 |---|---|
