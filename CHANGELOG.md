@@ -2,6 +2,13 @@
 
 Each release has a `## <version>` section. The release pipeline publishes that section as the GitHub release notes, and refuses to release a version without one.
 
+## Unreleased
+
+- **The top of the page is the same as in harbor's Video and Games tabs:** the title with the number of series and books beside it and **Folders** on the right, then search, sort, **★ Favourites** and the tag and author filters, in the same place and size.
+- The page is headed **Library** instead of the logo and “Shelf”, and is as wide as harbor's other tabs (1100 pixels, was 1240), so a wide window shows about one cover fewer in each row.
+- The library tabs are under the filters, and show only with two or more libraries. With one, **Libraries…** is in **Folders**, as before.
+- Sorting by name is now called **title**, and by recently read **last read**. They sort as before.
+
 ## 0.7.2
 
 - **New colours**, the same as harbor's: navy text on a cool grey, a deeper blue for buttons and links, and a dark theme in the same blues. Text has a contrast of at least 4.5:1 in both, hint text inside fields included.

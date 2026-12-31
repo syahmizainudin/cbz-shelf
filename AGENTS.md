@@ -19,7 +19,7 @@ Instructions for coding agents working in this repository. Read `README.md` for 
 | `cbzshelf/library.py` | `Library`: the schema, the background scanner, queries, edits, progress, pages and thumbnails |
 | `cbzshelf/opds.py` | `Catalog`: the OPDS 1.2 feeds (navigation, acquisition, OpenSearch, page streaming), built with `xml.etree` |
 | `cbzshelf/web.py` | `LibraryAPI` (`state`, `get`, `post`) and `serve_shelf` |
-| `cbzshelf/ui.html` | The library page and reader: one file, CSS and JS inline, no external requests |
+| `cbzshelf/ui.html` | The library page and reader: one file, CSS and JS inline, no external requests. Between the two comments "harbor header" is the CSS of the top of the page (title, count, Folders, then search, sort, ★ Favourites and the page's own filters), the same text in cbz-shelf, rpgm-shelf and video-shelf; harbor's tests compare them, so change all three together |
 | `cbzshelf/cli.py` | `ui`, `add`, `scan`, `roots`, `libraries`, `search` |
 | `tests/` | `test_library.py` (parsing, scanning, edits, missing files, search, pages), `test_web_cli.py` (endpoints, CLI), `test_epub.py` (EPUB parsing, chapters, resources, migration); `helpers.make_cbz` and `helpers.make_epub` build books |
 

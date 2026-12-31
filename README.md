@@ -71,12 +71,12 @@ cbz-shelf ui --open              # http://127.0.0.1:8767/
 
 ## The page
 
-- **Home** shows *Continue reading*, your *Favourites* and your series, with filters for tag and author and sorting by name, recently read or recently added. Search covers titles, series names, authors, tags, summaries and file names, with each word matched as a prefix.
-- **Favourites:** click the ☆ on any series or book cover (or **☆ Favourite** on a series page or in a book's details). Starred series and books get their own row on Home, and **★ Favourites** next to the filters shows only them.
+- **Home** shows *Continue reading*, your *Favourites* and your series, with filters for tag and author and sorting by title, last read or recently added. Search covers titles, series names, authors, tags, summaries and file names, with each word matched as a prefix.
+- **Favourites:** click the ☆ on any series or book cover (or **☆ Favourite** on a series page or in a book's details). Starred series and books get their own row on Home, and **★ Favourites** next to the search shows only them.
 - **Continue reading:** the × on a card takes it out of the row, and **Clear all** empties the row. Your page is kept, and a book comes back as soon as you read it again.
 - **A series** shows its books, with progress bars and a Read or Continue button.
 - **Folders** adds library folders with a folder browser, and rescans or removes them.
-- **Libraries:** split the library into named libraries, such as Manga and Novels. Each one holds one or more folders and becomes a tab above the filters, next to **All**. On a library's tab, the series, search, filters, Continue reading and Favourites show only that library. **Libraries…** adds, renames, reorders and removes libraries. In **Folders**, each folder has a menu to move it to another library, and new folders go into the library you choose. Moving a folder keeps its books, edits and progress. A library is removed only once it has no folders, and the last one stays. With a single library, there are no tabs.
+- **Libraries:** split the library into named libraries, such as Manga and Novels. Each one holds one or more folders and becomes a tab under the filters, next to **All**. On a library's tab, the series, search, filters, Continue reading and Favourites show only that library. **Libraries…** adds, renames, reorders and removes libraries. In **Folders**, each folder has a menu to move it to another library, and new folders go into the library you choose. Moving a folder keeps its books, edits and progress. A library is removed only once it has no folders, and the last one stays. With a single library, there are no tabs.
 
 ## The reader
 

@@ -26,18 +26,28 @@
   }
   ::placeholder { color: var(--muted); opacity: 1; }  /* a browser's own grey is too faint */
   /* harbor colours: end */
+  /* harbor header: start. The same text in the pages of cbz-shelf, rpgm-shelf and video-shelf, so the title and the
+     tools stay in place between harbor's tabs: title, count and Folders, then search, sort, favourites and a page's own filters. */
+  .page { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+  .page-head { display: flex; align-items: center; gap: 12px; min-height: 36px; margin: 0 0 12px; }
+  .page-head h1 { flex: none; margin: 0; font-size: 22px; line-height: 1.25; }
+  .page-head h1 a { color: inherit; text-decoration: none; }
+  .page-head .count { flex: 1; min-width: 0; color: var(--muted); font-size: 13px; line-height: 1.3; }
+  .page-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
+  .page-tools input[type=search] { flex: 1 1 220px; min-width: 0; }
+  .page-tools select { min-width: 0; max-width: 100%; }
+  .page-tools input[type=search], .page-tools select { background: var(--panel); }
+  .page-head button, .page-tools button:not(.link), .page-tools input[type=search], .page-tools select {
+    min-height: 36px; padding: 6px 12px; border-radius: 8px; }
+  .page-tools button[aria-pressed="true"] { background: var(--chip); border-color: var(--accent); color: var(--accent); font-weight: 400; }
+  @media (max-width: 720px) { .page { padding-top: 16px; } .page-tools input[type=search] { flex-basis: 100%; } }
+  /* harbor header: end */
   :root { --cover: var(--bar); }  /* a cover that isn't there yet */
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 1240px; margin: 0 auto; padding: 16px 16px 48px; }
-  header.top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
-  header.top h1 { font-size: 20px; margin: 0; display: flex; align-items: center; gap: 8px; cursor: pointer; }
-  header.top h1 svg { width: 26px; height: 26px; }
-  .search { flex: 1; min-width: 200px; display: flex; gap: 8px; }
   input[type=text], input[type=search], input[type=number], select, textarea {
     padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; }
-  input[type=search] { flex: 1; min-width: 0; }
   textarea { width: 100%; min-height: 80px; resize: vertical; }
   button { border: 1px solid var(--line); background: var(--panel); color: var(--text); padding: 6px 12px; border-radius: 8px; cursor: pointer; font: inherit; }
   button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
@@ -51,7 +61,6 @@
   .libtabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
   .libtabs .link { margin-left: auto; color: var(--accent); }
   .libs li input[type=text] { flex: 1; min-width: 140px; }
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
   h2 { font-size: 15px; margin: 18px 0 10px; display: flex; align-items: center; gap: 10px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px 14px; }
   .row-scroll { display: grid; grid-auto-flow: column; grid-auto-columns: 140px; gap: 14px; overflow-x: auto; padding-bottom: 6px; }
@@ -144,31 +153,25 @@
 </style>
 </head>
 <body>
-<main>
-  <header class="top">
-    <h1 id="home" title="Library home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2f6fed"/><g fill="#fff"><rect x="13" y="14" width="9" height="36" rx="2"/><rect x="25" y="18" width="9" height="32" rx="2"/><rect x="37" y="15" width="9" height="35" rx="2" transform="rotate(12 41 32)"/></g><rect x="10" y="50" width="44" height="4" rx="2" fill="#9cc4ff"/></svg>
-      Shelf
-    </h1>
-    <form class="search" id="searchForm">
-      <input type="search" id="q" placeholder="Search titles, series, authors, tags…" aria-label="Search">
-    </form>
+<main class="page">
+  <header class="page-head">
+    <h1><a href="#" id="home" title="Library home">Library</a></h1>
+    <span class="count" id="counts"></span>
     <span class="chip" id="scanChip" hidden></span>
     <button id="openFolders">Folders</button>
   </header>
-
-  <nav class="libtabs" id="libTabs" role="tablist" aria-label="Libraries" hidden></nav>
-
-  <div class="filters">
+  <form class="page-tools" id="searchForm" role="search">
+    <input type="search" id="q" placeholder="Search titles, series, authors, tags…" aria-label="Search the library">
+    <select id="sort" aria-label="Sort by">
+      <option value="name">Sort: title</option><option value="recent">Sort: last read</option><option value="added">Sort: recently added</option>
+    </select>
+    <button type="button" id="favFilter" aria-pressed="false" title="Show only your favourites">★ Favourites</button>
     <select id="tagFilter" aria-label="Filter by tag"><option value="">All tags</option></select>
     <select id="authorFilter" aria-label="Filter by author"><option value="">All authors</option></select>
-    <select id="sort" aria-label="Sort series">
-      <option value="name">Sort: name</option><option value="recent">Sort: recently read</option><option value="added">Sort: recently added</option>
-    </select>
-    <button id="favFilter" class="fav-toggle" aria-pressed="false" title="Only favourites">★ Favourites</button>
-    <button class="link" id="clearFilters" hidden>Clear filters</button>
-    <span class="muted" id="counts"></span>
-  </div>
+    <button type="button" class="link" id="clearFilters" hidden>Clear filters</button>
+  </form>
+
+  <nav class="libtabs" id="libTabs" role="tablist" aria-label="Libraries" hidden></nav>
 
   <div id="view"></div>
 </main>
@@ -352,7 +355,7 @@ let libs = [], curLib = store.get("library", "");
 const inLib = (o = {}) => (curLib ? { ...o, library: curLib } : o);
 function renderLibTabs() {
   const bar = $("libTabs");
-  bar.hidden = libs.length < 2 && !(can.manage && libs.length);
+  bar.hidden = libs.length < 2;  // with one library, Libraries… is in the Folders dialog
   const tab = (id, name) => `<button role="tab" data-lib="${id}" aria-selected="${String(curLib) === String(id)}">${esc(name)}</button>`;
   bar.innerHTML = (libs.length > 1 ? tab("", "All") + libs.map(l => tab(l.id, l.name)).join("") : "") +
     (can.manage ? `<button class="link" data-act="manageLibs" title="Add, rename or reorder libraries">Libraries…</button>` : "");
@@ -497,7 +500,7 @@ function route() {
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
-$("home").onclick = () => { location.hash = ""; route(); };
+$("home").onclick = e => { e.preventDefault(); location.hash = ""; route(); };
 let searchTimer;
 $("q").oninput = () => { clearTimeout(searchTimer); searchTimer = setTimeout(applyFilters, 300); };
 $("searchForm").onsubmit = e => { e.preventDefault(); applyFilters(); };
