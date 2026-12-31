@@ -2,7 +2,7 @@
 
 Each release has a `## <version>` section. The release pipeline publishes that section as the GitHub release notes, and refuses to release a version without one.
 
-## Unreleased
+## 0.8.0
 
 - **The top of the page is the same as in harbor's Video and Games tabs:** the title with the number of series and books beside it and **Folders** on the right, then search, sort, **★ Favourites** and the tag and author filters, in the same place and size.
 - The page is headed **Library** instead of the logo and “Shelf”, and is as wide as harbor's other tabs (1100 pixels, was 1240), so a wide window shows about one cover fewer in each row.
